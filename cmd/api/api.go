@@ -1,14 +1,17 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 	"time"
 
 	"log"
 
+	"github.com/Prakash-Ravichandran/go-social-feed-api/docs" // This is required to generate swagger API
 	"github.com/Prakash-Ravichandran/go-social-feed-api/internal/store"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	httpSwagger "github.com/swaggo/http-swagger/v2" // http-swagger middleware
 )
 
 type application struct {
@@ -17,9 +20,10 @@ type application struct {
 }
 
 type config struct {
-	Addr string
-	db   dbconfig
-	env  string
+	Addr   string
+	db     dbconfig
+	env    string
+	apiURL string
 }
 
 func (app *application) mount() http.Handler {
@@ -33,6 +37,10 @@ func (app *application) mount() http.Handler {
 
 	// handlers
 	r.Get("/health", app.handleHealth)
+	// swaggger route
+	// dynamic address for different environments - local & prod
+	docURL := fmt.Sprintf("%s/swagger/doc.json", app.config.Addr)
+	r.Get("/swagger/*", httpSwagger.Handler(httpSwagger.URL(docURL)))
 	// /posts handlers
 	r.Route("/posts", func(r chi.Router) {
 		r.Get("/", app.postsHealthCheckHandler)
@@ -72,6 +80,11 @@ func (app *application) mount() http.Handler {
 }
 
 func (app *application) run(mux http.Handler) error {
+	// Docs
+	docs.SwaggerInfo.Version = version
+	// docs.SwaggerInfo.Host = app.config.apiURL
+	docs.SwaggerInfo.Host = "localhost:3000"
+	docs.SwaggerInfo.BasePath = ""
 
 	srv := &http.Server{
 		Addr:         app.config.Addr,

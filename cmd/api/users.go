@@ -54,6 +54,22 @@ func (app *application) userContextMiddleware(next http.Handler) http.Handler {
 	})
 }
 
+// User godoc
+//
+//	@Summary		Fetch User
+//	@Description	Fetch user by id
+//	@Tags			Users
+//	@Accept			json
+//	@Produce		json
+//	@Param 			id path int true "User ID"
+//	@Success		200	{object}	store.User
+//	@Failure		400	{object}	error
+//	@Failure		401	{object}	error
+//	@Failure		404	{object}	error
+//	@Failure		500	{object}	error
+//
+// @security ApiKeyAuth
+// @router /Users/{id} [get]
 func (app *application) getUserHandler(w http.ResponseWriter, r *http.Request) {
 	user := getUserFromCtx(r)
 
@@ -67,6 +83,22 @@ type FollowUser struct {
 	UserID int64 `json:"user_id"`
 }
 
+// FollowUser godoc
+//
+//	@Summary		Follow User
+//	@Description	Follow a user by id
+//	@Tags			Users
+//	@Accept			json
+//	@Produce		json
+//	@Param 			userId path int true "User ID"
+//	@Param 			payload body FollowUser true "userId to follow"
+//	@Success		200	{string} string	"user followed"
+//	@Failure		400	{object} map[string]string "user payload missing"
+//	@Failure		404	{object} error  "user is not followed"
+//	@Failure		500	{object} error
+//
+// @security ApiKeyAuth
+// @router /Users/{userId}/follow [put]
 func (app *application) followUserHandler(w http.ResponseWriter, r *http.Request) {
 	followerUser := getUserFromCtx(r) // user retrived from /users/{userId}
 
@@ -93,6 +125,22 @@ func (app *application) followUserHandler(w http.ResponseWriter, r *http.Request
 	}
 }
 
+// UnFollowUser godoc
+//
+//	@Summary		UnFollow User
+//	@Description	UnFollow a user by id
+//	@Tags			Users
+//	@Accept			json
+//	@Produce		json
+//	@Param 			userId path int true "User ID"
+//	@Param 			payload body FollowUser true "userId to follow"
+//	@Success		200	{object} string	"user followed"
+//	@Failure		400	{object} string "user payload missing"
+//	@Failure		404	{object} error  "user is not followed"
+//	@Failure		500	{object} error
+//
+// @security ApiKeyAuth
+// @router /Users/{userId}/unfollow [put]
 func (app *application) unfollowUserHandler(w http.ResponseWriter, r *http.Request) {
 	unFollowerUser := getUserFromCtx(r)
 
@@ -123,6 +171,21 @@ func (app *application) unfollowUserHandler(w http.ResponseWriter, r *http.Reque
 2026/10/03 12:27:48 internal error method DELETE path /users/90 error pq: update or delete on table "users" violates foreign key constraint "fk_user" on table "posts" (23503)
 2026/10/03 12:27:48 [Prakash/CGLJqFZZ2F-000001] "DELETE http://127.0.0.1:3000/users/90 HTTP/1.1" from 127.0.0.1 - 500 45B in 5.001ms
 **/
+
+// deleteUser godoc
+//
+//	@Summary		Delete User
+//	@Description	Delete a user by ID
+//	@Tags			Users
+//	@Accept			json
+//	@Produce		json
+//	@Param			userId	path		int					true	"User ID"
+//	@Success		204		{string}	string				"User deleted"
+//	@Failure		400		{object}	map[string]string	"Invalid user ID"
+//	@Failure		404		{object}	map[string]string	"User not found"
+//	@Failure		500		{object}	map[string]string	"Internal server error"
+//	@Security		ApiKeyAuth
+//	@Router			/users/{userId} [delete]
 func (app *application) deleteUser(w http.ResponseWriter, r *http.Request) {
 	userId := chi.URLParam(r, "userId")
 	userIdInt64, err := strconv.ParseInt(userId, 10, 64)

@@ -28,6 +28,13 @@ type postKey string
 
 const postCtx postKey = "post"
 
+// Posts GoDoC
+// @Summary 	PostHealthCheck
+// @Description PostHealthCheck Endpoint
+// @Tags 		Posts
+// @Produce		json
+// @Success 	200 {object} string "ok"
+// @router /posts [get]
 func (app *application) postsHealthCheckHandler(w http.ResponseWriter, r *http.Request) {
 	data := map[string]string{
 		"status":  "Posts - All Good",
@@ -40,6 +47,15 @@ func (app *application) postsHealthCheckHandler(w http.ResponseWriter, r *http.R
 	}
 }
 
+// Posts 			GoDOC
+// @Summary 		CreatePost
+// @Description 	CreatePost Endpoint
+// @Tags 			Posts
+// @Produce 		json
+// @Param 			payload body CreatePostPayload true "Post to Create"
+// @Success			200 {object} store.Post
+// @security 		ApiKeyAuth
+// @Router 			/posts [post]
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
 	var postPayload CreatePostPayload
 
@@ -62,8 +78,8 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		Title:   postPayload.Title,
 		Content: postPayload.Content,
 		Tags:    postPayload.Tags,
-		// TODO: change after auth
-		UserID: 1,
+		// TODO: change after auth,
+		UserID: 103, // for swagger have existing UserID in DB
 	}
 
 	if err := app.store.Posts.Create(ctx, posts); err != nil {
@@ -77,6 +93,15 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	}
 }
 
+// Posts 			GoDoC
+// @Summary 		Fetch 	Posts by ID
+// @Description 	Fetch 	Posts by ID Endpoint
+// @Tags 			Posts
+// @Accept 			json
+// @Produce 		json
+// @Param 			postId 	path 	int 	true 	"Post ID"
+// @Success			200 	{object} string "ok"
+// @router 			/posts/{postId} [get]
 func (app *application) getPostsById(w http.ResponseWriter, r *http.Request) {
 	post := getPostFromCtx(r)
 
@@ -91,6 +116,19 @@ func (app *application) getPostsById(w http.ResponseWriter, r *http.Request) {
 	app.jsonResponse(w, http.StatusOK, post)
 }
 
+// Posts GoDOC
+// @Summary 		Update Posts
+// @Description 	Update Posts Endpoint
+// @Tags 			Posts
+// @Accept			json
+// @Produce			json
+// @Param			postId path int true "Post ID"
+// @Param 			payload body UpdatePostPayload true "Posts to Update"
+// @Success			200 {object}  store.Post
+//
+//	@Failure		400	{object} map[string]string "post payload missing"
+//
+// @Router 		/posts/{postId} [patch]
 func (app *application) updatePostsById(w http.ResponseWriter, r *http.Request) {
 	post := getPostFromCtx(r)
 
@@ -135,6 +173,20 @@ func (app *application) updatePostsById(w http.ResponseWriter, r *http.Request) 
 	app.jsonResponse(w, http.StatusOK, post)
 }
 
+// DeletePost godoc
+//
+//	@Summary		Delete Post
+//	@Description	Delete a post by ID
+//	@Tags			Posts
+//	@Accept			json
+//	@Produce		json
+//	@Param			postId	path		int					true	"Post ID"
+//	@Success		204		{string}	string				"Post deleted"
+//	@Failure		400		{object}	map[string]string	"Invalid post ID"
+//	@Failure		404		{object}	map[string]string	"Post not found"
+//	@Failure		500		{object}	map[string]string	"Internal server error"
+//	@Security		ApiKeyAuth
+//	@Router			/posts/{postId} [delete]
 func (app *application) deletePostsById(w http.ResponseWriter, r *http.Request) {
 	postId := chi.URLParam(r, "id")
 
