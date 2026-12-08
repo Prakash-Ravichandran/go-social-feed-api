@@ -1,12 +1,11 @@
 package main
 
 import (
-	"log"
-
 	db "github.com/Prakash-Ravichandran/go-social-feed-api/internal/db"
 	"github.com/Prakash-Ravichandran/go-social-feed-api/internal/env"
 	"github.com/Prakash-Ravichandran/go-social-feed-api/internal/store"
 	_ "github.com/lib/pq"
+	"go.uber.org/zap"
 )
 
 type dbconfig struct {
@@ -50,6 +49,9 @@ func main() {
 		},
 	}
 
+	// Needed sugar for type free logging
+	logger := zap.Must(zap.NewProduction()).Sugar()
+
 	db, err := db.New(
 		cfg.db.addr,
 		cfg.db.maxOpenConns,
@@ -57,18 +59,20 @@ func main() {
 		cfg.db.maxIdleTime,
 	)
 	if err != nil {
-		log.Panic(err)
+		// log.Panic(err)
+		logger.Fatal(err)
 	}
 
 	defer db.Close()
-	log.Println("DB connection pool established successfull")
+	logger.Infow("DB connection pool established successfull")
 
 	store := store.NewStorage(db)
 
 	app := &application{
 		config: cfg,
 		store:  store,
+		logger: logger,
 	}
 	mux := app.mount()
-	log.Fatal(app.run(mux))
+	logger.Fatal(app.run(mux))
 }

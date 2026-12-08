@@ -5,18 +5,18 @@ import (
 	"net/http"
 	"time"
 
-	"log"
-
 	"github.com/Prakash-Ravichandran/go-social-feed-api/docs" // This is required to generate swagger API
 	"github.com/Prakash-Ravichandran/go-social-feed-api/internal/store"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	httpSwagger "github.com/swaggo/http-swagger/v2" // http-swagger middleware
+	"go.uber.org/zap"
 )
 
 type application struct {
 	config config
 	store  store.Storage
+	logger *zap.SugaredLogger
 }
 
 type config struct {
@@ -94,9 +94,10 @@ func (app *application) run(mux http.Handler) error {
 		IdleTimeout:  time.Minute,
 	}
 
-	log.Println("servers has started running on", "addr", app.config.Addr)
+	app.logger.Infow("Server has started running", "addr", app.config.Addr, "env", app.config.env)
+
 	if err := srv.ListenAndServe(); err != nil {
-		log.Fatal(err)
+		app.logger.Fatal(err)
 	}
 
 	return nil
