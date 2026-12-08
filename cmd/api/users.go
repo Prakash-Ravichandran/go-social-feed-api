@@ -69,7 +69,7 @@ func (app *application) userContextMiddleware(next http.Handler) http.Handler {
 //	@Failure		500	{object}	error
 //
 // @security ApiKeyAuth
-// @router /Users/{id} [get]
+// @router /users/{id} [get]
 func (app *application) getUserHandler(w http.ResponseWriter, r *http.Request) {
 	user := getUserFromCtx(r)
 
@@ -98,7 +98,7 @@ type FollowUser struct {
 //	@Failure		500	{object} error
 //
 // @security ApiKeyAuth
-// @router /Users/{userId}/follow [put]
+// @router /users/{userId}/follow [put]
 func (app *application) followUserHandler(w http.ResponseWriter, r *http.Request) {
 	followerUser := getUserFromCtx(r) // user retrived from /users/{userId}
 
@@ -140,7 +140,7 @@ func (app *application) followUserHandler(w http.ResponseWriter, r *http.Request
 //	@Failure		500	{object} error
 //
 // @security ApiKeyAuth
-// @router /Users/{userId}/unfollow [put]
+// @router /users/{userId}/unfollow [put]
 func (app *application) unfollowUserHandler(w http.ResponseWriter, r *http.Request) {
 	unFollowerUser := getUserFromCtx(r)
 

@@ -131,121 +131,6 @@ info:
   title: GO SOCIALFEED API
   version: "1.0"
 paths:
-  /Users/{id}:
-    get:
-      consumes:
-      - application/json
-      description: Fetch user by id
-      parameters:
-      - description: User ID
-        in: path
-        name: id
-        required: true
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/store.User'
-        "400":
-          description: Bad Request
-          schema: {}
-        "401":
-          description: Unauthorized
-          schema: {}
-        "404":
-          description: Not Found
-          schema: {}
-        "500":
-          description: Internal Server Error
-          schema: {}
-      security:
-      - ApiKeyAuth: []
-      summary: Fetch User
-      tags:
-      - Users
-  /Users/{userId}/follow:
-    put:
-      consumes:
-      - application/json
-      description: Follow a user by id
-      parameters:
-      - description: User ID
-        in: path
-        name: userId
-        required: true
-        type: integer
-      - description: userId to follow
-        in: body
-        name: payload
-        required: true
-        schema:
-          $ref: '#/definitions/main.FollowUser'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: user followed
-          schema:
-            type: string
-        "400":
-          description: user payload missing
-          schema:
-            additionalProperties:
-              type: string
-            type: object
-        "404":
-          description: user is not followed
-          schema: {}
-        "500":
-          description: Internal Server Error
-          schema: {}
-      security:
-      - ApiKeyAuth: []
-      summary: Follow User
-      tags:
-      - Users
-  /Users/{userId}/unfollow:
-    put:
-      consumes:
-      - application/json
-      description: UnFollow a user by id
-      parameters:
-      - description: User ID
-        in: path
-        name: userId
-        required: true
-        type: integer
-      - description: userId to follow
-        in: body
-        name: payload
-        required: true
-        schema:
-          $ref: '#/definitions/main.FollowUser'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: user followed
-          schema:
-            type: string
-        "400":
-          description: user payload missing
-          schema:
-            type: string
-        "404":
-          description: user is not followed
-          schema: {}
-        "500":
-          description: Internal Server Error
-          schema: {}
-      security:
-      - ApiKeyAuth: []
-      summary: UnFollow User
-      tags:
-      - Users
   /health:
     get:
       consumes:
@@ -390,6 +275,41 @@ paths:
       summary: Update Posts
       tags:
       - Posts
+  /users/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch user by id
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/store.User'
+        "400":
+          description: Bad Request
+          schema: {}
+        "401":
+          description: Unauthorized
+          schema: {}
+        "404":
+          description: Not Found
+          schema: {}
+        "500":
+          description: Internal Server Error
+          schema: {}
+      security:
+      - ApiKeyAuth: []
+      summary: Fetch User
+      tags:
+      - Users
   /users/{userId}:
     delete:
       consumes:
@@ -429,6 +349,86 @@ paths:
       security:
       - ApiKeyAuth: []
       summary: Delete User
+      tags:
+      - Users
+  /users/{userId}/follow:
+    put:
+      consumes:
+      - application/json
+      description: Follow a user by id
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: integer
+      - description: userId to follow
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/main.FollowUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: user followed
+          schema:
+            type: string
+        "400":
+          description: user payload missing
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: user is not followed
+          schema: {}
+        "500":
+          description: Internal Server Error
+          schema: {}
+      security:
+      - ApiKeyAuth: []
+      summary: Follow User
+      tags:
+      - Users
+  /users/{userId}/unfollow:
+    put:
+      consumes:
+      - application/json
+      description: UnFollow a user by id
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: integer
+      - description: userId to follow
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/main.FollowUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: user followed
+          schema:
+            type: string
+        "400":
+          description: user payload missing
+          schema:
+            type: string
+        "404":
+          description: user is not followed
+          schema: {}
+        "500":
+          description: Internal Server Error
+          schema: {}
+      security:
+      - ApiKeyAuth: []
+      summary: UnFollow User
       tags:
       - Users
   /users/feed:
