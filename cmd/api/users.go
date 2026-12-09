@@ -112,8 +112,8 @@ func (app *application) followUserHandler(w http.ResponseWriter, r *http.Request
 	}
 
 	ctx := r.Context()
-	// who clicks follow, who is followed
-	if err := app.store.Followers.Follow(ctx, followerUser.ID, payload.UserID); err != nil {
+	// target user, actor (who clicks follow)
+	if err := app.store.Followers.Follow(ctx, payload.UserID, followerUser.ID); err != nil {
 		switch err {
 		case store.ErrConflict:
 			app.conflictResponse(w, r, err)
@@ -153,8 +153,8 @@ func (app *application) unfollowUserHandler(w http.ResponseWriter, r *http.Reque
 	}
 
 	ctx := r.Context()
-	// who clicks unfollow, who is unfollowed
-	if err := app.store.Followers.UnFollow(ctx, unFollowerUser.ID, payload.UserID); err != nil {
+	// target user, actor (who clicks unfollow)
+	if err := app.store.Followers.UnFollow(ctx, payload.UserID, unFollowerUser.ID); err != nil {
 		app.internalServerError(w, r, err)
 		return
 	}
